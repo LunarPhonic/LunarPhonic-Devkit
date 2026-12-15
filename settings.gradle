@@ -1,1 +1,17 @@
-rootProject.name = "LunarPhonic Devkit"
+rootProject.name = "Devkit"
+def localProps = new Properties()
+def localFile = file('local.properties')
+if (localFile.exists()) localFile.withInputStream { localProps.load(it) }
+
+def enginePath = providers.gradleProperty('enginePath').orNull
+        ?: localProps.getProperty('enginePath')
+
+println "enginePath = $enginePath"
+
+if (enginePath) {
+    includeBuild(enginePath) {
+        dependencySubstitution {
+            substitute module('com.github.LunarPhonic:engine') using project(':')
+        }
+    }
+}

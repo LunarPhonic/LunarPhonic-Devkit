@@ -1,0 +1,21 @@
+{
+    "name": "a_b_a_p_a_s_a_z_a.wav",
+    "file": "wav/a_b_a_p_a_s_a_z_a.wav",
+    "convertedFile": null,
+    "moduleName": "a_b_a_p_a_s_a_z_a",
+    "sampleRate": 44100.0,
+    "maxSampleRate": 44100,
+    "normalize": false,
+    "normalizeRatio": null,
+    "channels": 1,
+    "length": 176128,
+    "lengthMillis": 3993.832,
+    "chunkSize": 176128,
+    "chunkCount": 1,
+    "hasSpectrogram": true,
+    "hasPower": false,
+    "powerChannels": 1,
+    "hasFundamental": false,
+    "lastModified": 1797267147877,
+    "algorithmVersion": 4
+}

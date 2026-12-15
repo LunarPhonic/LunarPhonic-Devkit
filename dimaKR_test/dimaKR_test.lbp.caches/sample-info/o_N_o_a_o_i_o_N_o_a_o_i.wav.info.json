@@ -1,0 +1,21 @@
+{
+    "name": "o_N_o_a_o_i.wav",
+    "file": "wav/o_N_o_a_o_i.wav",
+    "convertedFile": null,
+    "moduleName": "o_N_o_a_o_i",
+    "sampleRate": 44100.0,
+    "maxSampleRate": 44100,
+    "normalize": false,
+    "normalizeRatio": null,
+    "channels": 1,
+    "length": 184320,
+    "lengthMillis": 4179.592,
+    "chunkSize": 184320,
+    "chunkCount": 1,
+    "hasSpectrogram": true,
+    "hasPower": false,
+    "powerChannels": 1,
+    "hasFundamental": false,
+    "lastModified": 1797260064000,
+    "algorithmVersion": 4
+}

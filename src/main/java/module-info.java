@@ -5,7 +5,7 @@ module com.zsd.lunarphonic.devkit {
     requires org.kordamp.ikonli.javafx;
     requires atlantafx.base;
 
-    requires com.microsoft.onnxruntime;
+    requires com.zsd.lunarphonic;
     requires java.desktop;
 
     opens com.zsd.lunarphonic.devkit to javafx.fxml;

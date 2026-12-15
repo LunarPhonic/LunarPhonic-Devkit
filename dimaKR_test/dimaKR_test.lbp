@@ -1,0 +1,5655 @@
+{
+    "version": 4,
+    "rootSampleDirectory": "C:\\PROJECTS\\LunarPhonic\\devkit\\dimaKR_test",
+    "workingDirectory": "",
+    "projectName": "dimaKR_test",
+    "cacheDirectory": "dimaKR_test.lbp.caches",
+    "labelerConf": {
+        "name": "nnsvs-singer.default",
+        "version": 15,
+        "serialVersion": 3,
+        "singleFile": false,
+        "extension": "lab",
+        "defaultInputFilePath": null,
+        "displayedName": {
+            "en": "NNSVS singer labeler",
+            "zh": "NNSVS singer 标注器",
+            "ja": "NNSVS singer ラベラー",
+            "ko": "NNSVS singer 라벨러"
+        },
+        "author": "sdercolin",
+        "email": "sder.colin@gmail.com",
+        "description": {
+            "en": "Default labeler for NNSVS/ENUNU singer. Multiple lab files are included with the corresponding wav files. Please prepare a folder with a `lab` folder and a `wav` folder inside and set it as the sample directory.",
+            "zh": "NNSVS/ENUNU singer 的默认标注器。该标注器将可以处理多个 lab 文件，每个 lab 文件对应一个 wav 文件。请准备一个包含 `lab` 文件夹和 `wav` 文件夹的文件夹，并将其设置为采样目录。",
+            "ja": "NNSVS/ENUNU singer のデフォルトラベラーです。複数の lab ファイルと wav　ファイルを処理できます。`lab` フォルダと `wav` フォルダを含むフォルダを用意し、サンプルディレクトリとして設定してください。",
+            "ko": "기본 내장된 NNSVS/ENUNU 가수용 라벨러에요. 하나의 wav 파일에 속하는 여러 개의 lab 파일을 편집할 수 있어요. 올바른 `lab`폴더와 `wav`폴더가 포함된 경로를 샘플 폴더로 설정해 주세요. "
+        },
+        "website": "https://github.com/sdercolin/vlabeler/tree/main/resources/common/labelers",
+        "categoryTag": "NNSVS",
+        "displayOrder": 0,
+        "continuous": true,
+        "allowSameNameEntry": true,
+        "defaultEntryName": "pau",
+        "defaultValues": [
+            0.0,
+            0.0
+        ],
+        "defaultExtras": null,
+        "fields": [
+        ],
+        "extraFieldNames": null,
+        "extraFields": [
+        ],
+        "moduleExtraFields": [
+        ],
+        "lockedDrag": {
+            "useDragBase": false,
+            "useStart": false
+        },
+        "overflowBeforeStart": "Error",
+        "overflowAfterEnd": "Error",
+        "postEditNextTrigger": {
+            "useStart": false,
+            "useEnd": false
+        },
+        "postEditDoneTrigger": {
+            "useStart": false,
+            "useEnd": false
+        },
+        "decimalDigit": 4,
+        "entrySimilarityWeights": {
+            "name": 0.0,
+            "sample": 0.5,
+            "start": 0.25,
+            "end": 0.25,
+            "points": [
+            ],
+            "extras": [
+            ],
+            "tag": 0.0,
+            "threshold": 0.75
+        },
+        "properties": [
+            {
+                "name": "start",
+                "displayedName": "Start",
+                "valueGetter": [
+                    "value = entry.start"
+                ],
+                "valueSetter": [
+                    "entry.start = value"
+                ],
+                "shortcutIndex": 0
+            },
+            {
+                "name": "end",
+                "displayedName": "End",
+                "valueGetter": [
+                    "value = entry.end"
+                ],
+                "valueSetter": [
+                    "entry.end = value"
+                ],
+                "shortcutIndex": 1
+            }
+        ],
+        "parser": {
+            "scope": "Entry",
+            "defaultEncoding": "UTF-8",
+            "extractionPattern": "(.*) (.*) (.*)",
+            "variableNames": [
+                "left",
+                "right",
+                "name"
+            ],
+            "scripts": [
+                "start = parseFloat(left) / 10000",
+                "end = parseFloat(right) / 10000",
+                "sample = sampleFileNames[0]",
+                "entry = new Entry(sample, name, start, end, [], [])",
+                ""
+            ]
+        },
+        "writer": {
+            "scope": "Entry",
+            "format": null,
+            "scripts": [
+                "output = (start * 10000).toFixed() + \" \" + (end * 10000).toFixed() + \" \" + name",
+                ""
+            ]
+        },
+        "parameters": [
+            {
+                "parameter": {
+                    "type": "string",
+                    "name": "wavFolderName",
+                    "label": {
+                        "en": "wav folder name",
+                        "zh": "wav 文件夹名称",
+                        "ja": "wav フォルダ名",
+                        "ko": "wav 폴더의 이름"
+                    },
+                    "description": null,
+                    "enableIf": null,
+                    "defaultValue": "wav",
+                    "multiLine": false,
+                    "optional": false
+                },
+                "injector": null,
+                "changeable": false
+            },
+            {
+                "parameter": {
+                    "type": "string",
+                    "name": "labFolderName",
+                    "label": {
+                        "en": "lab folder name",
+                        "zh": "lab 文件夹名称",
+                        "ja": "lab フォルダ名",
+                        "ko": "lab 폴더의 이름"
+                    },
+                    "description": null,
+                    "enableIf": null,
+                    "defaultValue": "lab",
+                    "multiLine": false,
+                    "optional": false
+                },
+                "injector": null,
+                "changeable": false
+            },
+            {
+                "parameter": {
+                    "type": "string",
+                    "name": "defaultEntryName",
+                    "label": {
+                        "en": "Default entry name",
+                        "zh": "默认条目名称",
+                        "ja": "デフォルトエントリ名",
+                        "ko": "기본 엔트리 이름"
+                    },
+                    "description": null,
+                    "enableIf": null,
+                    "defaultValue": "pau",
+                    "multiLine": false,
+                    "optional": true
+                },
+                "injector": [
+                    "if (value && value !== \"\") {",
+                    "    labeler.defaultEntryName = value",
+                    "}",
+                    ""
+                ],
+                "changeable": true
+            }
+        ],
+        "projectConstructor": {
+            "scripts": [
+                "let wavFolderName = params[\"wavFolderName\"]",
+                "let labFolderName = params[\"labFolderName\"]",
+                "// `root` is the input File object indicating the root sample directory.",
+                "let wavFolder = root.resolve(wavFolderName)",
+                "let labFolder = root.resolve(labFolderName)",
+                "let modules = []",
+                "wavFolder.listChildFiles().filter(f => f.getExtension() === \"wav\").forEach(wavFile => {",
+                "    let name = wavFile.getNameWithoutExtension()",
+                "    let labFile = labFolder.resolve(name + \".lab\")",
+                "    modules.push(",
+                "            new ModuleDefinition(",
+                "                    name,",
+                "                    wavFolder.getAbsolutePath(),",
+                "                    [wavFile.getName()],",
+                "                    [labFile.getAbsolutePath()],",
+                "                    labFile.getAbsolutePath()",
+                "            )",
+                "    )",
+                "})",
+                "if (modules.length === 0) {",
+                "    error({",
+                "        en: 'No wav files found in the wav folder, please check the wav folder name in labeler settings.',",
+                "        zh: 'wav 文件夹中没有找到 wav 文件，请检查标注器设置中的 wav 文件夹名称。',",
+                "        ja: 'wav フォルダに wav ファイルが見つかりませんでした。ラベラーの設定で wav フォルダ名を確認してください。',",
+                "        ko: 'wav폴더에 wav가 없습니다. 라벨러 설정에서 폴더 이름이 올바르게 되어 있는지 확인해 주세요.'",
+                "    })",
+                "}",
+                ""
+            ]
+        },
+        "quickProjectBuilders": [
+        ],
+        "moduleManagement": {
+            "add": {
+                "displayedName": null,
+                "description": null,
+                "parameters": [
+                    {
+                        "type": "rawFile",
+                        "name": "wavFile",
+                        "label": {
+                            "en": "wav file to add",
+                            "zh": "要添加的 wav 文件",
+                            "ja": "追加する wav ファイル",
+                            "ko": "추가할 wav 파일"
+                        },
+                        "description": {
+                            "en": "Select a wav file in the project's wav folder that is not included in the project yet. If a lab file with the same name exists in the lab folder, it is loaded as well.",
+                            "zh": "选择一个位于该项目的 wav 文件夹中且尚未被包含在项目中的 wav 文件。如果 lab 文件夹中存在同名的 lab 文件，也会被一并加载。",
+                            "ja": "プロジェクトの wav フォルダにある、まだプロジェクトに含まれていない wav ファイルを選択してください。lab フォルダに同名の lab ファイルがある場合は、同時に読み込まれます。",
+                            "ko": "프로젝트의 wav 폴더에 있는, 아직 프로젝트에 포함되지 않은 wav 파일을 선택해 주세요. lab 폴더에 같은 이름의 lab 파일이 있으면 함께 불러와요."
+                        },
+                        "enableIf": null,
+                        "defaultValue": "",
+                        "optional": false,
+                        "acceptExtensions": [
+                            "wav"
+                        ],
+                        "isFolder": false
+                    }
+                ],
+                "scripts": [
+                    "let wavFilePath = params['wavFile']",
+                    "let wavFile = File.fromPath(wavFilePath)",
+                    "if (!wavFile.exists() || !wavFile.isFile() || wavFile.getExtension() !== 'wav') {",
+                    "    error({",
+                    "        en: `File ${wavFilePath} is not an existing wav file.`,",
+                    "        zh: `文件 ${wavFilePath} 不是一个存在的 wav 文件。`,",
+                    "        ja: `ファイル ${wavFilePath} は存在する wav ファイルではありません。`,",
+                    "        ko: `파일 ${wavFilePath}은(는) 존재하는 wav 파일이 아닙니다.`",
+                    "    })",
+                    "}",
+                    "let wavFolder = projectRootDirectory.resolve(labelerParams['wavFolderName'])",
+                    "if (wavFile.getParentFile().getAbsolutePath() !== wavFolder.getAbsolutePath()) {",
+                    "    error({",
+                    "        en: `File ${wavFilePath} is not in the wav folder of this project.`,",
+                    "        zh: `文件 ${wavFilePath} 不在该项目的 wav 文件夹中。`,",
+                    "        ja: `ファイル ${wavFilePath} はこのプロジェクトの wav フォルダにありません。`,",
+                    "        ko: `파일 ${wavFilePath}이(가) 이 프로젝트의 wav 폴더에 없습니다.`",
+                    "    })",
+                    "}",
+                    "let moduleName = wavFile.getNameWithoutExtension()",
+                    "if (modules.some(module => module.name === moduleName)) {",
+                    "    error({",
+                    "        en: `A subproject for this wav file already exists.`,",
+                    "        zh: `该 wav 文件对应的子项目已存在。`,",
+                    "        ja: `この wav ファイルのサブプロジェクトは既に存在しています。`,",
+                    "        ko: `이 wav 파일의 하위 프로젝트가 이미 존재합니다.`",
+                    "    })",
+                    "}",
+                    "let labFile = projectRootDirectory.resolve(labelerParams['labFolderName']).resolve(moduleName + '.lab')",
+                    "let entries = []",
+                    "if (labFile.exists()) {",
+                    "    labFile.readLines().map(line => line.trim()).filter(line => line !== '').forEach(line => {",
+                    "        let sections = line.split(' ')",
+                    "        if (sections.length < 3) {",
+                    "            return",
+                    "        }",
+                    "        let start = parseFloat(sections[0]) / 10000",
+                    "        let end = parseFloat(sections[1]) / 10000",
+                    "        let name = sections.slice(2).join(' ')",
+                    "        entries.push(new Entry(wavFile.getName(), name, start, end, [], []))",
+                    "    })",
+                    "}",
+                    "if (entries.length === 0) {",
+                    "    let defaultEntryName = labelerParams['defaultEntryName'] || moduleName",
+                    "    entries.push(new Entry(wavFile.getName(), defaultEntryName, 0, 0, [], [], new Notes(), true))",
+                    "}",
+                    "let module = new Module(moduleName, wavFolder.getAbsolutePath(), entries, 0, labFile.getAbsolutePath())",
+                    "modules.push(module)",
+                    "modules.sort((a, b) => a.name.localeCompare(b.name))",
+                    "currentModuleIndex = modules.findIndex(module => module.name === moduleName)",
+                    ""
+                ],
+                "confirmation": null,
+                "irreversible": false
+            },
+            "rename": {
+                "displayedName": null,
+                "description": null,
+                "parameters": [
+                    {
+                        "type": "string",
+                        "name": "newName",
+                        "label": {
+                            "en": "New name",
+                            "zh": "新名称",
+                            "ja": "新しい名前",
+                            "ko": "새 이름"
+                        },
+                        "description": null,
+                        "enableIf": null,
+                        "defaultValue": "",
+                        "multiLine": false,
+                        "optional": false
+                    }
+                ],
+                "scripts": [
+                    "let newName = (params['newName'] || '').trim()",
+                    "if (newName === '' || newName.includes('/') || newName.includes('\\\\')) {",
+                    "    error({",
+                    "        en: 'The new name is not a valid file name.',",
+                    "        zh: '新名称不是有效的文件名。',",
+                    "        ja: '新しい名前は有効なファイル名ではありません。',",
+                    "        ko: '새 이름이 유효한 파일 이름이 아닙니다.'",
+                    "    })",
+                    "}",
+                    "let module = modules[currentModuleIndex]",
+                    "if (newName === module.name) {",
+                    "    error({",
+                    "        en: 'The new name is the same as the current name.',",
+                    "        zh: '新名称与当前名称相同。',",
+                    "        ja: '新しい名前は現在の名前と同じです。',",
+                    "        ko: '새 이름이 현재 이름과 같습니다.'",
+                    "    })",
+                    "}",
+                    "let isDuplicated = modules.some((other, index) => index !== currentModuleIndex && other.name === newName)",
+                    "if (isDuplicated) {",
+                    "    error({",
+                    "        en: `The subproject name \"${newName}\" already exists.`,",
+                    "        zh: `子项目名称 \"${newName}\" 已存在。`,",
+                    "        ja: `サブプロジェクト名「${newName}」は既に存在しています。`,",
+                    "        ko: `하위 프로젝트 이름 \"${newName}\"이(가) 이미 존재합니다.`",
+                    "    })",
+                    "}",
+                    "let wavFolder = projectRootDirectory.resolve(labelerParams['wavFolderName'])",
+                    "let oldWavFile = wavFolder.resolve(module.entries[0].sample)",
+                    "if (!oldWavFile.exists()) {",
+                    "    error({",
+                    "        en: `The wav file of the current subproject (${oldWavFile.getAbsolutePath()}) is not found.`,",
+                    "        zh: `当前子项目对应的 wav 文件 (${oldWavFile.getAbsolutePath()}) 未找到。`,",
+                    "        ja: `現在のサブプロジェクトの wav ファイル（${oldWavFile.getAbsolutePath()}）が見つかりません。`,",
+                    "        ko: `현재 하위 프로젝트의 wav 파일(${oldWavFile.getAbsolutePath()})을 찾을 수 없습니다.`",
+                    "    })",
+                    "}",
+                    "let newWavFile = wavFolder.resolve(newName + '.wav')",
+                    "let oldLabFile = File.fromPath(module.rawFilePath)",
+                    "let newLabFile = projectRootDirectory.resolve(labelerParams['labFolderName']).resolve(newName + '.lab')",
+                    "if (newWavFile.exists() || newLabFile.exists()) {",
+                    "    error({",
+                    "        en: `A wav file or lab file named \"${newName}\" already exists on disk.`,",
+                    "        zh: `磁盘上已存在名为 \"${newName}\" 的 wav 文件或 lab 文件。`,",
+                    "        ja: `「${newName}」という名前の wav ファイルまたは lab ファイルは既にディスク上に存在しています。`,",
+                    "        ko: `\"${newName}\"이라는 이름의 wav 파일 또는 lab 파일이 이미 디스크에 존재합니다.`",
+                    "    })",
+                    "}",
+                    "oldWavFile.moveTo(newWavFile)",
+                    "if (oldLabFile.exists()) {",
+                    "    oldLabFile.moveTo(newLabFile)",
+                    "}",
+                    "module.name = newName",
+                    "module.rawFilePath = newLabFile.getAbsolutePath()",
+                    "module.entries.forEach(entry => {",
+                    "    entry.sample = newName + '.wav'",
+                    "})",
+                    "modules.sort((a, b) => a.name.localeCompare(b.name))",
+                    "currentModuleIndex = modules.findIndex(module => module.name === newName)",
+                    ""
+                ],
+                "confirmation": {
+                    "en": "The wav file and the lab file of the current subproject will be renamed on disk accordingly. This operation cannot be undone, and the undo history of the project will be cleared. Continue?",
+                    "zh": "当前子项目对应的 wav 文件和 lab 文件将在磁盘上被重命名。此操作无法撤销，且项目的撤销历史将被清空。是否继续？",
+                    "ja": "現在のサブプロジェクトの wav ファイルと lab ファイルはディスク上でリネームされます。この操作は元に戻せず、プロジェクトの取り消し履歴はクリアされます。続行しますか？",
+                    "ko": "현재 하위 프로젝트의 wav 파일과 lab 파일의 이름이 디스크에서 변경됩니다. 이 작업은 되돌릴 수 없으며, 프로젝트의 실행 취소 기록이 지워집니다. 계속하시겠습니까?"
+                },
+                "irreversible": true
+            },
+            "remove": {
+                "displayedName": null,
+                "description": null,
+                "parameters": [
+                ],
+                "scripts": [
+                    "if (modules.length <= 1) {",
+                    "    error({",
+                    "        en: 'Cannot remove the only subproject.',",
+                    "        zh: '无法删除唯一的子项目。',",
+                    "        ja: '唯一のサブプロジェクトは削除できません。',",
+                    "        ko: '유일한 하위 프로젝트는 제거할 수 없습니다.'",
+                    "    })",
+                    "}",
+                    "let module = modules[currentModuleIndex]",
+                    "let wavFolder = projectRootDirectory.resolve(labelerParams['wavFolderName'])",
+                    "wavFolder.resolve(module.entries[0].sample).delete()",
+                    "File.fromPath(module.rawFilePath).delete()",
+                    "modules.splice(currentModuleIndex, 1)",
+                    "if (currentModuleIndex >= modules.length) {",
+                    "    currentModuleIndex = modules.length - 1",
+                    "}",
+                    ""
+                ],
+                "confirmation": {
+                    "en": "The wav file and the lab file of the current subproject will be deleted from disk. This operation cannot be undone, and the undo history of the project will be cleared. Continue?",
+                    "zh": "当前子项目对应的 wav 文件和 lab 文件将从磁盘中删除。此操作无法撤销，且项目的撤销历史将被清空。是否继续？",
+                    "ja": "現在のサブプロジェクトの wav ファイルと lab ファイルはディスクから削除されます。この操作は元に戻せず、プロジェクトの取り消し履歴はクリアされます。続行しますか？",
+                    "ko": "현재 하위 프로젝트의 wav 파일과 lab 파일이 디스크에서 삭제됩니다. 이 작업은 되돌릴 수 없으며, 프로젝트의 실행 취소 기록이 지워집니다. 계속하시겠습니까?"
+                },
+                "irreversible": true
+            },
+            "duplicate": null
+        },
+        "resourceFiles": [
+        ]
+    },
+    "labelerParams": null,
+    "encoding": "UTF-8",
+    "multipleEditMode": true,
+    "modules": [
+        {
+            "name": "a__a_a",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "a__a_a.wav",
+                    "name": "- a",
+                    "start": 370.06802,
+                    "end": 472.10886,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a__a_a.wav",
+                    "name": "a",
+                    "start": 472.10886,
+                    "end": 889.7959,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a__a_a.wav",
+                    "name": "a cl",
+                    "start": 889.7959,
+                    "end": 949.65985,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a__a_a.wav",
+                    "name": "_",
+                    "start": 949.65985,
+                    "end": 1065.7596,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a__a_a.wav",
+                    "name": "cl a",
+                    "start": 1065.7596,
+                    "end": 1122.9025,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a__a_a.wav",
+                    "name": "a",
+                    "start": 1122.9025,
+                    "end": 2679.365,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a__a_a.wav",
+                    "name": "a R",
+                    "start": 2679.365,
+                    "end": 2791.8367,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 1,
+            "extras": {
+            },
+            "rawFilePath": "lab\\a__a_a.lab",
+            "entryFilter": null
+        },
+        {
+            "name": "a_b_a_p_a_s_a_z_a",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "a_b_a_p_a_s_a_z_a.wav",
+                    "name": "- V",
+                    "start": 786.39453,
+                    "end": 1244.4445,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_b_a_p_a_s_a_z_a.wav",
+                    "name": "V b",
+                    "start": 1244.4445,
+                    "end": 1307.9365,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_b_a_p_a_s_a_z_a.wav",
+                    "name": "bV",
+                    "start": 1307.9365,
+                    "end": 1352.381,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_b_a_p_a_s_a_z_a.wav",
+                    "name": "CE",
+                    "start": 1352.381,
+                    "end": 1755.102,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_b_a_p_a_s_a_z_a.wav",
+                    "name": "V p",
+                    "start": 1755.102,
+                    "end": 1798.6394,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_b_a_p_a_s_a_z_a.wav",
+                    "name": "pV",
+                    "start": 1798.6394,
+                    "end": 1895.6917,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_b_a_p_a_s_a_z_a.wav",
+                    "name": "CE",
+                    "start": 1895.6917,
+                    "end": 2262.1316,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_b_a_p_a_s_a_z_a.wav",
+                    "name": "sV",
+                    "start": 2262.1316,
+                    "end": 2408.1633,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_b_a_p_a_s_a_z_a.wav",
+                    "name": "CE",
+                    "start": 2408.1633,
+                    "end": 2788.2085,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_b_a_p_a_s_a_z_a.wav",
+                    "name": "V z",
+                    "start": 2788.2085,
+                    "end": 2858.957,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_b_a_p_a_s_a_z_a.wav",
+                    "name": "zV",
+                    "start": 2858.957,
+                    "end": 2926.0771,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_b_a_p_a_s_a_z_a.wav",
+                    "name": "CE",
+                    "start": 2926.0771,
+                    "end": 3533.7869,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_b_a_p_a_s_a_z_a.wav",
+                    "name": "V R",
+                    "start": 3533.7869,
+                    "end": 3627.211,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 2,
+            "extras": {
+            },
+            "rawFilePath": "lab\\a_b_a_p_a_s_a_z_a.lab",
+            "entryFilter": null
+        },
+        {
+            "name": "a_h_a_f_a_r_a_w_a",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "a_h_a_f_a_r_a_w_a.wav",
+                    "name": "- V",
+                    "start": 650.34015,
+                    "end": 1053.0613,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_h_a_f_a_r_a_w_a.wav",
+                    "name": "V h",
+                    "start": 1053.0613,
+                    "end": 1121.9955,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_h_a_f_a_r_a_w_a.wav",
+                    "name": "hV",
+                    "start": 1121.9955,
+                    "end": 1205.4421,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_h_a_f_a_r_a_w_a.wav",
+                    "name": "CE",
+                    "start": 1205.4421,
+                    "end": 1560.9977,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_h_a_f_a_r_a_w_a.wav",
+                    "name": "V f",
+                    "start": 1560.9977,
+                    "end": 1649.8866,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_h_a_f_a_r_a_w_a.wav",
+                    "name": "fV",
+                    "start": 1649.8866,
+                    "end": 1731.5193,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_h_a_f_a_r_a_w_a.wav",
+                    "name": "CE",
+                    "start": 1731.5193,
+                    "end": 2178.6848,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_h_a_f_a_r_a_w_a.wav",
+                    "name": "V r",
+                    "start": 2178.6848,
+                    "end": 2203.1746,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_h_a_f_a_r_a_w_a.wav",
+                    "name": "rV",
+                    "start": 2203.1746,
+                    "end": 2274.8298,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_h_a_f_a_r_a_w_a.wav",
+                    "name": "CE",
+                    "start": 2274.8298,
+                    "end": 2667.5737,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_h_a_f_a_r_a_w_a.wav",
+                    "name": "V w",
+                    "start": 2667.5737,
+                    "end": 2713.8323,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_h_a_f_a_r_a_w_a.wav",
+                    "name": "wV",
+                    "start": 2713.8323,
+                    "end": 2776.4172,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_h_a_f_a_r_a_w_a.wav",
+                    "name": "CE",
+                    "start": 2776.4172,
+                    "end": 3361.4512,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_h_a_f_a_r_a_w_a.wav",
+                    "name": "V R",
+                    "start": 3361.4512,
+                    "end": 3476.644,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 0,
+            "extras": {
+            },
+            "rawFilePath": "lab\\a_h_a_f_a_r_a_w_a.lab",
+            "entryFilter": null
+        },
+        {
+            "name": "a_i_a_u_a_e",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "a_i_a_u_a_e.wav",
+                    "name": "- a",
+                    "start": 564.17236,
+                    "end": 869.38776,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_i_a_u_a_e.wav",
+                    "name": "a",
+                    "start": 869.38776,
+                    "end": 1331.9728,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_i_a_u_a_e.wav",
+                    "name": "a i",
+                    "start": 1331.9728,
+                    "end": 1442.1769,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_i_a_u_a_e.wav",
+                    "name": "i",
+                    "start": 1442.1769,
+                    "end": 1838.0952,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_i_a_u_a_e.wav",
+                    "name": "i a",
+                    "start": 1838.0952,
+                    "end": 1896.5986,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_i_a_u_a_e.wav",
+                    "name": "a",
+                    "start": 1896.5986,
+                    "end": 2361.9048,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_i_a_u_a_e.wav",
+                    "name": "a u",
+                    "start": 2361.9048,
+                    "end": 2416.3264,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_i_a_u_a_e.wav",
+                    "name": "u",
+                    "start": 2416.3264,
+                    "end": 2808.1633,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_i_a_u_a_e.wav",
+                    "name": "u a",
+                    "start": 2808.1633,
+                    "end": 2865.3062,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_i_a_u_a_e.wav",
+                    "name": "a",
+                    "start": 2865.3062,
+                    "end": 3266.6667,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_i_a_u_a_e.wav",
+                    "name": "a e",
+                    "start": 3266.6667,
+                    "end": 3329.2517,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_i_a_u_a_e.wav",
+                    "name": "e",
+                    "start": 3329.2517,
+                    "end": 3774.1497,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_i_a_u_a_e.wav",
+                    "name": "e R",
+                    "start": 3774.1497,
+                    "end": 4086.712,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 1,
+            "extras": {
+            },
+            "rawFilePath": "lab\\a_i_a_u_a_e.lab",
+            "entryFilter": null
+        },
+        {
+            "name": "a_k_a_g_a_n_a_m_a",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "a_k_a_g_a_n_a_m_a.wav",
+                    "name": "- V",
+                    "start": 563.2653,
+                    "end": 1054.4218,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_k_a_g_a_n_a_m_a.wav",
+                    "name": "V k",
+                    "start": 1054.4218,
+                    "end": 1151.0204,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_k_a_g_a_n_a_m_a.wav",
+                    "name": "kV",
+                    "start": 1151.0204,
+                    "end": 1186.3945,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_k_a_g_a_n_a_m_a.wav",
+                    "name": "CE",
+                    "start": 1186.3945,
+                    "end": 1662.5851,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_k_a_g_a_n_a_m_a.wav",
+                    "name": "V g",
+                    "start": 1662.5851,
+                    "end": 1710.2041,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_k_a_g_a_n_a_m_a.wav",
+                    "name": "gV",
+                    "start": 1710.2041,
+                    "end": 1749.6599,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_k_a_g_a_n_a_m_a.wav",
+                    "name": "CE",
+                    "start": 1749.6599,
+                    "end": 2231.2925,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_k_a_g_a_n_a_m_a.wav",
+                    "name": "V n",
+                    "start": 2231.2925,
+                    "end": 2277.551,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_k_a_g_a_n_a_m_a.wav",
+                    "name": "nV",
+                    "start": 2277.551,
+                    "end": 2327.891,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_k_a_g_a_n_a_m_a.wav",
+                    "name": "CE",
+                    "start": 2327.891,
+                    "end": 2756.4626,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_k_a_g_a_n_a_m_a.wav",
+                    "name": "V m",
+                    "start": 2756.4626,
+                    "end": 2794.5579,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_k_a_g_a_n_a_m_a.wav",
+                    "name": "mV",
+                    "start": 2794.5579,
+                    "end": 2866.6667,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_k_a_g_a_n_a_m_a.wav",
+                    "name": "CE",
+                    "start": 2866.6667,
+                    "end": 3327.891,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_k_a_g_a_n_a_m_a.wav",
+                    "name": "V R",
+                    "start": 3327.891,
+                    "end": 3427.211,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 2,
+            "extras": {
+            },
+            "rawFilePath": "lab\\a_k_a_g_a_n_a_m_a.lab",
+            "entryFilter": null
+        },
+        {
+            "name": "a_N_b_a",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "a_N_b_a.wav",
+                    "name": "- V",
+                    "start": 518.3674,
+                    "end": 682.9932,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_N_b_a.wav",
+                    "name": "V n",
+                    "start": 682.9932,
+                    "end": 741.4966,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_N_b_a.wav",
+                    "name": "n",
+                    "start": 741.4966,
+                    "end": 1078.9116,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_N_b_a.wav",
+                    "name": "n b",
+                    "start": 1078.9116,
+                    "end": 1137.4149,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_N_b_a.wav",
+                    "name": "bV",
+                    "start": 1137.4149,
+                    "end": 1198.6394,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_N_b_a.wav",
+                    "name": "CE",
+                    "start": 1198.6394,
+                    "end": 1638.0952,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_N_b_a.wav",
+                    "name": "V R",
+                    "start": 1638.0952,
+                    "end": 1756.4625,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 2,
+            "extras": {
+            },
+            "rawFilePath": "lab\\a_N_b_a.lab",
+            "entryFilter": null
+        },
+        {
+            "name": "a_N_ch_a",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "a_N_ch_a.wav",
+                    "name": "- V",
+                    "start": 565.9864,
+                    "end": 760.5442,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_N_ch_a.wav",
+                    "name": "V n",
+                    "start": 760.5442,
+                    "end": 842.1769,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_N_ch_a.wav",
+                    "name": "n ch",
+                    "start": 842.1769,
+                    "end": 1044.898,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_N_ch_a.wav",
+                    "name": "n ch",
+                    "start": 1044.898,
+                    "end": 1125.17,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_N_ch_a.wav",
+                    "name": "chV",
+                    "start": 1125.17,
+                    "end": 1231.2925,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_N_ch_a.wav",
+                    "name": "CE",
+                    "start": 1231.2925,
+                    "end": 1692.517,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_N_ch_a.wav",
+                    "name": "V R",
+                    "start": 1692.517,
+                    "end": 1787.7551,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 5,
+            "extras": {
+            },
+            "rawFilePath": "lab\\a_N_ch_a.lab",
+            "entryFilter": null
+        },
+        {
+            "name": "a_N_g_a",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "a_N_g_a.wav",
+                    "name": "- V",
+                    "start": 708.8436,
+                    "end": 876.1905,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_N_g_a.wav",
+                    "name": "V n",
+                    "start": 876.1905,
+                    "end": 941.4966,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_N_g_a.wav",
+                    "name": "n",
+                    "start": 941.4966,
+                    "end": 1255.7823,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_N_g_a.wav",
+                    "name": "n g",
+                    "start": 1255.7823,
+                    "end": 1334.6938,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_N_g_a.wav",
+                    "name": "gV",
+                    "start": 1334.6938,
+                    "end": 1425.8503,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_N_g_a.wav",
+                    "name": "CE",
+                    "start": 1425.8503,
+                    "end": 1821.7687,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_N_g_a.wav",
+                    "name": "V R",
+                    "start": 1821.7687,
+                    "end": 1975.5103,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 3,
+            "extras": {
+            },
+            "rawFilePath": "lab\\a_N_g_a.lab",
+            "entryFilter": null
+        },
+        {
+            "name": "a_N_s_a",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "a_N_s_a.wav",
+                    "name": "- V",
+                    "start": 617.6871,
+                    "end": 776.8707,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_N_s_a.wav",
+                    "name": "V n",
+                    "start": 776.8707,
+                    "end": 855.7823,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_N_s_a.wav",
+                    "name": "n",
+                    "start": 855.7823,
+                    "end": 1068.0272,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_N_s_a.wav",
+                    "name": "n s",
+                    "start": 1068.0272,
+                    "end": 1127.8911,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_N_s_a.wav",
+                    "name": "sV",
+                    "start": 1127.8911,
+                    "end": 1300.6803,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_N_s_a.wav",
+                    "name": "CE",
+                    "start": 1300.6803,
+                    "end": 1710.2041,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_N_s_a.wav",
+                    "name": "pau",
+                    "start": 1710.2041,
+                    "end": 1846.2585,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 3,
+            "extras": {
+            },
+            "rawFilePath": "lab\\a_N_s_a.lab",
+            "entryFilter": null
+        },
+        {
+            "name": "a_N-N",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "a_N-N.wav",
+                    "name": "- V",
+                    "start": 778.23126,
+                    "end": 1311.5646,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_N-N.wav",
+                    "name": "V n",
+                    "start": 1311.5646,
+                    "end": 1363.2653,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_N-N.wav",
+                    "name": "n",
+                    "start": 1363.2653,
+                    "end": 3063.9456,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_N-N.wav",
+                    "name": "n R",
+                    "start": 3063.9456,
+                    "end": 3622.313,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 2,
+            "extras": {
+            },
+            "rawFilePath": "lab\\a_N-N.lab",
+            "entryFilter": null
+        },
+        {
+            "name": "a_t_a_ts_a_d_a_ch_a",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "a_t_a_ts_a_d_a_ch_a.wav",
+                    "name": "- V",
+                    "start": 680.2721,
+                    "end": 1099.3197,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_t_a_ts_a_d_a_ch_a.wav",
+                    "name": "V t",
+                    "start": 1099.3197,
+                    "end": 1216.3265,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_t_a_ts_a_d_a_ch_a.wav",
+                    "name": "tV",
+                    "start": 1216.3265,
+                    "end": 1253.0613,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_t_a_ts_a_d_a_ch_a.wav",
+                    "name": "CE",
+                    "start": 1253.0613,
+                    "end": 1612.2449,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_t_a_ts_a_d_a_ch_a.wav",
+                    "name": "V ts",
+                    "start": 1612.2449,
+                    "end": 1687.0748,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_t_a_ts_a_d_a_ch_a.wav",
+                    "name": "tsV",
+                    "start": 1687.0748,
+                    "end": 1793.1973,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_t_a_ts_a_d_a_ch_a.wav",
+                    "name": "CE",
+                    "start": 1793.1973,
+                    "end": 2191.8367,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_t_a_ts_a_d_a_ch_a.wav",
+                    "name": "V d",
+                    "start": 2191.8367,
+                    "end": 2259.864,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_t_a_ts_a_d_a_ch_a.wav",
+                    "name": "dV",
+                    "start": 2259.864,
+                    "end": 2292.517,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_t_a_ts_a_d_a_ch_a.wav",
+                    "name": "CE",
+                    "start": 2292.517,
+                    "end": 2640.8164,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_t_a_ts_a_d_a_ch_a.wav",
+                    "name": "V ch",
+                    "start": 2640.8164,
+                    "end": 2685.7144,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_t_a_ts_a_d_a_ch_a.wav",
+                    "name": "chV",
+                    "start": 2685.7144,
+                    "end": 2785.034,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_t_a_ts_a_d_a_ch_a.wav",
+                    "name": "CE",
+                    "start": 2785.034,
+                    "end": 3236.7346,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_t_a_ts_a_d_a_ch_a.wav",
+                    "name": "V R",
+                    "start": 3236.7346,
+                    "end": 3349.66,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 10,
+            "extras": {
+            },
+            "rawFilePath": "lab\\a_t_a_ts_a_d_a_ch_a.lab",
+            "entryFilter": null
+        },
+        {
+            "name": "a_v_a_l_a_kw_a_gw_a",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "a_v_a_l_a_kw_a_gw_a.wav",
+                    "name": "- V",
+                    "start": 565.9864,
+                    "end": 986.39453,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_v_a_l_a_kw_a_gw_a.wav",
+                    "name": "V v",
+                    "start": 986.39453,
+                    "end": 1025.8503,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_v_a_l_a_kw_a_gw_a.wav",
+                    "name": "vV",
+                    "start": 1025.8503,
+                    "end": 1121.0884,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_v_a_l_a_kw_a_gw_a.wav",
+                    "name": "CE",
+                    "start": 1121.0884,
+                    "end": 1493.8776,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_v_a_l_a_kw_a_gw_a.wav",
+                    "name": "V l",
+                    "start": 1493.8776,
+                    "end": 1530.6123,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_v_a_l_a_kw_a_gw_a.wav",
+                    "name": "lV",
+                    "start": 1530.6123,
+                    "end": 1619.0476,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_v_a_l_a_kw_a_gw_a.wav",
+                    "name": "CE",
+                    "start": 1619.0476,
+                    "end": 1970.068,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_v_a_l_a_kw_a_gw_a.wav",
+                    "name": "V kw",
+                    "start": 1970.068,
+                    "end": 2062.585,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_v_a_l_a_kw_a_gw_a.wav",
+                    "name": "kwV",
+                    "start": 2062.585,
+                    "end": 2171.4285,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_v_a_l_a_kw_a_gw_a.wav",
+                    "name": "CE",
+                    "start": 2171.4285,
+                    "end": 2523.8096,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_v_a_l_a_kw_a_gw_a.wav",
+                    "name": "V g",
+                    "start": 2523.8096,
+                    "end": 2587.7551,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_v_a_l_a_kw_a_gw_a.wav",
+                    "name": "gwV",
+                    "start": 2587.7551,
+                    "end": 2721.0884,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_v_a_l_a_kw_a_gw_a.wav",
+                    "name": "CE",
+                    "start": 2721.0884,
+                    "end": 3195.9185,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "a_v_a_l_a_kw_a_gw_a.wav",
+                    "name": "V R",
+                    "start": 3195.9185,
+                    "end": 3529.433,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 11,
+            "extras": {
+            },
+            "rawFilePath": "lab\\a_v_a_l_a_kw_a_gw_a.lab",
+            "entryFilter": null
+        },
+        {
+            "name": "ak__ag__af__ar",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "ak__ag__af__ar.wav",
+                    "name": "- V",
+                    "start": 632.6531,
+                    "end": 1023.1293,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "ak__ag__af__ar.wav",
+                    "name": "V k",
+                    "start": 1023.1293,
+                    "end": 1108.8435,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "ak__ag__af__ar.wav",
+                    "name": "k -",
+                    "start": 1108.8435,
+                    "end": 1194.5579,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "ak__ag__af__ar.wav",
+                    "name": "_",
+                    "start": 1194.5579,
+                    "end": 2019.0476,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "ak__ag__af__ar.wav",
+                    "name": "- V",
+                    "start": 2019.0476,
+                    "end": 2410.8843,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "ak__ag__af__ar.wav",
+                    "name": "V g",
+                    "start": 2410.8843,
+                    "end": 2474.8298,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "ak__ag__af__ar.wav",
+                    "name": "g -",
+                    "start": 2474.8298,
+                    "end": 2560.5442,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "ak__ag__af__ar.wav",
+                    "name": "_",
+                    "start": 2560.5442,
+                    "end": 3391.8367,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "ak__ag__af__ar.wav",
+                    "name": "- V",
+                    "start": 3391.8367,
+                    "end": 3717.0068,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "ak__ag__af__ar.wav",
+                    "name": "V f",
+                    "start": 3717.0068,
+                    "end": 3797.2788,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "ak__ag__af__ar.wav",
+                    "name": "f -",
+                    "start": 3797.2788,
+                    "end": 3959.1836,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "ak__ag__af__ar.wav",
+                    "name": "_",
+                    "start": 3959.1836,
+                    "end": 4689.796,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "ak__ag__af__ar.wav",
+                    "name": "- V",
+                    "start": 4689.796,
+                    "end": 5072.109,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "ak__ag__af__ar.wav",
+                    "name": "V r",
+                    "start": 5072.109,
+                    "end": 5115.6465,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "ak__ag__af__ar.wav",
+                    "name": "r -",
+                    "start": 5115.6465,
+                    "end": 5240.8164,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 14,
+            "extras": {
+            },
+            "rawFilePath": "lab\\ak__ag__af__ar.lab",
+            "entryFilter": null
+        },
+        {
+            "name": "e__e_e",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "e__e_e.wav",
+                    "name": "- e",
+                    "start": 393.19727,
+                    "end": 559.18365,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "e__e_e.wav",
+                    "name": "e",
+                    "start": 559.18365,
+                    "end": 876.1905,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "e__e_e.wav",
+                    "name": "e cl",
+                    "start": 876.1905,
+                    "end": 946.9388,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "e__e_e.wav",
+                    "name": "_",
+                    "start": 946.9388,
+                    "end": 1110.2041,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "e__e_e.wav",
+                    "name": "cl e",
+                    "start": 1110.2041,
+                    "end": 1274.83,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "e__e_e.wav",
+                    "name": "e",
+                    "start": 1274.83,
+                    "end": 2321.0884,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "e__e_e.wav",
+                    "name": "e R",
+                    "start": 2321.0884,
+                    "end": 2434.0137,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 6,
+            "extras": {
+            },
+            "rawFilePath": "lab\\e__e_e.lab",
+            "entryFilter": null
+        },
+        {
+            "name": "e_o_e_N_e_a",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "e_o_e_N_e_a.wav",
+                    "name": "- e",
+                    "start": 488.43536,
+                    "end": 725.17,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "e_o_e_N_e_a.wav",
+                    "name": "e",
+                    "start": 725.17,
+                    "end": 1295.238,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "e_o_e_N_e_a.wav",
+                    "name": "e o",
+                    "start": 1295.238,
+                    "end": 1360.5442,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "e_o_e_N_e_a.wav",
+                    "name": "o",
+                    "start": 1360.5442,
+                    "end": 1819.0476,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "e_o_e_N_e_a.wav",
+                    "name": "o e",
+                    "start": 1819.0476,
+                    "end": 1872.1089,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "e_o_e_N_e_a.wav",
+                    "name": "e",
+                    "start": 1872.1089,
+                    "end": 2303.4014,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "e_o_e_N_e_a.wav",
+                    "name": "e n",
+                    "start": 2303.4014,
+                    "end": 2345.5781,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "e_o_e_N_e_a.wav",
+                    "name": "n",
+                    "start": 2345.5781,
+                    "end": 2723.8096,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "e_o_e_N_e_a.wav",
+                    "name": "n e",
+                    "start": 2723.8096,
+                    "end": 2765.9863,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "e_o_e_N_e_a.wav",
+                    "name": "e",
+                    "start": 2765.9863,
+                    "end": 3193.1973,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "e_o_e_N_e_a.wav",
+                    "name": "e a",
+                    "start": 3193.1973,
+                    "end": 3278.9116,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "e_o_e_N_e_a.wav",
+                    "name": "a",
+                    "start": 3278.9116,
+                    "end": 3810.8843,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "e_o_e_N_e_a.wav",
+                    "name": "a R",
+                    "start": 3810.8843,
+                    "end": 3982.313,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 12,
+            "extras": {
+            },
+            "rawFilePath": "lab\\e_o_e_N_e_a.lab",
+            "entryFilter": null
+        },
+        {
+            "name": "i__i_i",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "i__i_i.wav",
+                    "name": "- i",
+                    "start": 545.57825,
+                    "end": 646.2585,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i__i_i.wav",
+                    "name": "i",
+                    "start": 646.2585,
+                    "end": 1001.36053,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i__i_i.wav",
+                    "name": "i cl",
+                    "start": 1001.36053,
+                    "end": 1093.8776,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i__i_i.wav",
+                    "name": "_",
+                    "start": 1093.8776,
+                    "end": 1223.1293,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i__i_i.wav",
+                    "name": "cl i",
+                    "start": 1223.1293,
+                    "end": 1409.5238,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i__i_i.wav",
+                    "name": "i",
+                    "start": 1409.5238,
+                    "end": 2651.7007,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i__i_i.wav",
+                    "name": "i R",
+                    "start": 2651.7007,
+                    "end": 2771.4285,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 6,
+            "extras": {
+            },
+            "rawFilePath": "lab\\i__i_i.lab",
+            "entryFilter": null
+        },
+        {
+            "name": "i_by_i_py_i_sh_i_j_i",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "i_by_i_py_i_sh_i_j_i.wav",
+                    "name": "- V",
+                    "start": 548.2993,
+                    "end": 995.9184,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_by_i_py_i_sh_i_j_i.wav",
+                    "name": "V by",
+                    "start": 995.9184,
+                    "end": 1050.3401,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_by_i_py_i_sh_i_j_i.wav",
+                    "name": "byV",
+                    "start": 1050.3401,
+                    "end": 1106.1224,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_by_i_py_i_sh_i_j_i.wav",
+                    "name": "CE",
+                    "start": 1106.1224,
+                    "end": 1466.6666,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_by_i_py_i_sh_i_j_i.wav",
+                    "name": "V py",
+                    "start": 1466.6666,
+                    "end": 1559.1837,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_by_i_py_i_sh_i_j_i.wav",
+                    "name": "pyV",
+                    "start": 1559.1837,
+                    "end": 1613.6055,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_by_i_py_i_sh_i_j_i.wav",
+                    "name": "CE",
+                    "start": 1613.6055,
+                    "end": 1970.068,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_by_i_py_i_sh_i_j_i.wav",
+                    "name": "V sh",
+                    "start": 1970.068,
+                    "end": 2021.7687,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_by_i_py_i_sh_i_j_i.wav",
+                    "name": "shV",
+                    "start": 2021.7687,
+                    "end": 2137.415,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_by_i_py_i_sh_i_j_i.wav",
+                    "name": "CE",
+                    "start": 2137.415,
+                    "end": 2517.0068,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_by_i_py_i_sh_i_j_i.wav",
+                    "name": "V j",
+                    "start": 2517.0068,
+                    "end": 2582.313,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_by_i_py_i_sh_i_j_i.wav",
+                    "name": "jV",
+                    "start": 2582.313,
+                    "end": 2678.9116,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_by_i_py_i_sh_i_j_i.wav",
+                    "name": "CE",
+                    "start": 2678.9116,
+                    "end": 3122.449,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_by_i_py_i_sh_i_j_i.wav",
+                    "name": "V R",
+                    "start": 3122.449,
+                    "end": 3529.433,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 0,
+            "extras": {
+            },
+            "rawFilePath": "lab\\i_by_i_py_i_sh_i_j_i.lab",
+            "entryFilter": null
+        },
+        {
+            "name": "i_hy_i_fy_i_ry_i_zy_i",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "i_hy_i_fy_i_ry_i_zy_i.wav",
+                    "name": "- V",
+                    "start": 627.2109,
+                    "end": 1032.6531,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_hy_i_fy_i_ry_i_zy_i.wav",
+                    "name": "V hy",
+                    "start": 1032.6531,
+                    "end": 1106.1224,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_hy_i_fy_i_ry_i_zy_i.wav",
+                    "name": "hyV",
+                    "start": 1106.1224,
+                    "end": 1187.7551,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_hy_i_fy_i_ry_i_zy_i.wav",
+                    "name": "CE",
+                    "start": 1187.7551,
+                    "end": 1555.102,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_hy_i_fy_i_ry_i_zy_i.wav",
+                    "name": "V fy",
+                    "start": 1555.102,
+                    "end": 1639.4558,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_hy_i_fy_i_ry_i_zy_i.wav",
+                    "name": "fyV",
+                    "start": 1639.4558,
+                    "end": 1703.4014,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_hy_i_fy_i_ry_i_zy_i.wav",
+                    "name": "CE",
+                    "start": 1703.4014,
+                    "end": 2152.3809,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_hy_i_fy_i_ry_i_zy_i.wav",
+                    "name": "V ry",
+                    "start": 2152.3809,
+                    "end": 2189.1157,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_hy_i_fy_i_ry_i_zy_i.wav",
+                    "name": "ryV",
+                    "start": 2189.1157,
+                    "end": 2217.687,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_hy_i_fy_i_ry_i_zy_i.wav",
+                    "name": "CE",
+                    "start": 2217.687,
+                    "end": 2653.0613,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_hy_i_fy_i_ry_i_zy_i.wav",
+                    "name": "V zy",
+                    "start": 2653.0613,
+                    "end": 2707.483,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_hy_i_fy_i_ry_i_zy_i.wav",
+                    "name": "zyV",
+                    "start": 2707.483,
+                    "end": 2821.769,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_hy_i_fy_i_ry_i_zy_i.wav",
+                    "name": "CE",
+                    "start": 2821.769,
+                    "end": 3368.7075,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_hy_i_fy_i_ry_i_zy_i.wav",
+                    "name": "V R",
+                    "start": 3368.7075,
+                    "end": 3715.1926,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 13,
+            "extras": {
+            },
+            "rawFilePath": "lab\\i_hy_i_fy_i_ry_i_zy_i.lab",
+            "entryFilter": null
+        },
+        {
+            "name": "i_ky_i_gy_i_ny_i_my_i",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "i_ky_i_gy_i_ny_i_my_i.wav",
+                    "name": "- V",
+                    "start": 545.57825,
+                    "end": 1005.4422,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_ky_i_gy_i_ny_i_my_i.wav",
+                    "name": "V ky",
+                    "start": 1005.4422,
+                    "end": 1130.6123,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_ky_i_gy_i_ny_i_my_i.wav",
+                    "name": "kyV",
+                    "start": 1130.6123,
+                    "end": 1190.4762,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_ky_i_gy_i_ny_i_my_i.wav",
+                    "name": "CE",
+                    "start": 1190.4762,
+                    "end": 1639.4558,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_ky_i_gy_i_ny_i_my_i.wav",
+                    "name": "V gy",
+                    "start": 1639.4558,
+                    "end": 1707.483,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_ky_i_gy_i_ny_i_my_i.wav",
+                    "name": "gyV",
+                    "start": 1707.483,
+                    "end": 1751.0204,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_ky_i_gy_i_ny_i_my_i.wav",
+                    "name": "CE",
+                    "start": 1751.0204,
+                    "end": 2205.4421,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_ky_i_gy_i_ny_i_my_i.wav",
+                    "name": "V ny",
+                    "start": 2205.4421,
+                    "end": 2259.864,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_ky_i_gy_i_ny_i_my_i.wav",
+                    "name": "nyV",
+                    "start": 2259.864,
+                    "end": 2314.2856,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_ky_i_gy_i_ny_i_my_i.wav",
+                    "name": "CE",
+                    "start": 2314.2856,
+                    "end": 2752.3809,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_ky_i_gy_i_ny_i_my_i.wav",
+                    "name": "V my",
+                    "start": 2752.3809,
+                    "end": 2812.2449,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_ky_i_gy_i_ny_i_my_i.wav",
+                    "name": "myV",
+                    "start": 2812.2449,
+                    "end": 2870.7483,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_ky_i_gy_i_ny_i_my_i.wav",
+                    "name": "CE",
+                    "start": 2870.7483,
+                    "end": 3359.1836,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_ky_i_gy_i_ny_i_my_i.wav",
+                    "name": "V R",
+                    "start": 3359.1836,
+                    "end": 3514.2856,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 13,
+            "extras": {
+            },
+            "rawFilePath": "lab\\i_ky_i_gy_i_ny_i_my_i.lab",
+            "entryFilter": null
+        },
+        {
+            "name": "i_ty_i_sy_i_dy_i_tsy_i",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "i_ty_i_sy_i_dy_i_tsy_i.wav",
+                    "name": "- V",
+                    "start": 653.0612,
+                    "end": 1069.3877,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_ty_i_sy_i_dy_i_tsy_i.wav",
+                    "name": "V ty",
+                    "start": 1069.3877,
+                    "end": 1168.7075,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_ty_i_sy_i_dy_i_tsy_i.wav",
+                    "name": "tyV",
+                    "start": 1168.7075,
+                    "end": 1246.2584,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_ty_i_sy_i_dy_i_tsy_i.wav",
+                    "name": "CE",
+                    "start": 1246.2584,
+                    "end": 1594.1042,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_ty_i_sy_i_dy_i_tsy_i.wav",
+                    "name": "V sy",
+                    "start": 1594.1042,
+                    "end": 1648.9796,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_ty_i_sy_i_dy_i_tsy_i.wav",
+                    "name": "syV",
+                    "start": 1648.9796,
+                    "end": 1767.3469,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_ty_i_sy_i_dy_i_tsy_i.wav",
+                    "name": "CE",
+                    "start": 1767.3469,
+                    "end": 2141.4966,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_ty_i_sy_i_dy_i_tsy_i.wav",
+                    "name": "V dy",
+                    "start": 2141.4966,
+                    "end": 2208.1633,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_ty_i_sy_i_dy_i_tsy_i.wav",
+                    "name": "dyV",
+                    "start": 2208.1633,
+                    "end": 2281.6326,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_ty_i_sy_i_dy_i_tsy_i.wav",
+                    "name": "CE",
+                    "start": 2281.6326,
+                    "end": 2632.653,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_ty_i_sy_i_dy_i_tsy_i.wav",
+                    "name": "V tsy",
+                    "start": 2632.653,
+                    "end": 2706.1226,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_ty_i_sy_i_dy_i_tsy_i.wav",
+                    "name": "tsyV",
+                    "start": 2706.1226,
+                    "end": 2805.4421,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_ty_i_sy_i_dy_i_tsy_i.wav",
+                    "name": "CE",
+                    "start": 2805.4421,
+                    "end": 3285.7144,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_ty_i_sy_i_dy_i_tsy_i.wav",
+                    "name": "V R",
+                    "start": 3285.7144,
+                    "end": 3529.433,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 3,
+            "extras": {
+            },
+            "rawFilePath": "lab\\i_ty_i_sy_i_dy_i_tsy_i.lab",
+            "entryFilter": null
+        },
+        {
+            "name": "i_u_i_e_i_o",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "i_u_i_e_i_o.wav",
+                    "name": "- i",
+                    "start": 364.62585,
+                    "end": 636.7347,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_u_i_e_i_o.wav",
+                    "name": "i",
+                    "start": 636.7347,
+                    "end": 1263.9456,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_u_i_e_i_o.wav",
+                    "name": "i u",
+                    "start": 1263.9456,
+                    "end": 1355.1019,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_u_i_e_i_o.wav",
+                    "name": "u",
+                    "start": 1355.1019,
+                    "end": 1770.9751,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_u_i_e_i_o.wav",
+                    "name": "u i",
+                    "start": 1770.9751,
+                    "end": 1832.1996,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_u_i_e_i_o.wav",
+                    "name": "i",
+                    "start": 1832.1996,
+                    "end": 2233.56,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_u_i_e_i_o.wav",
+                    "name": "i e",
+                    "start": 2233.56,
+                    "end": 2297.0522,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_u_i_e_i_o.wav",
+                    "name": "e",
+                    "start": 2297.0522,
+                    "end": 2721.0884,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_u_i_e_i_o.wav",
+                    "name": "e i",
+                    "start": 2721.0884,
+                    "end": 2800.4539,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_u_i_e_i_o.wav",
+                    "name": "i",
+                    "start": 2800.4539,
+                    "end": 3172.3357,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_u_i_e_i_o.wav",
+                    "name": "i o",
+                    "start": 3172.3357,
+                    "end": 3276.644,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_u_i_e_i_o.wav",
+                    "name": "o",
+                    "start": 3276.644,
+                    "end": 3795.9185,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "i_u_i_e_i_o.wav",
+                    "name": "o R",
+                    "start": 3795.9185,
+                    "end": 3926.5305,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 12,
+            "extras": {
+            },
+            "rawFilePath": "lab\\i_u_i_e_i_o.lab",
+            "entryFilter": null
+        },
+        {
+            "name": "m__m_m",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "m__m_m.wav",
+                    "name": "- m",
+                    "start": 741.4966,
+                    "end": 961.45123,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "m__m_m.wav",
+                    "name": "m",
+                    "start": 961.45123,
+                    "end": 1265.3062,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "m__m_m.wav",
+                    "name": "m cl",
+                    "start": 1265.3062,
+                    "end": 1356.009,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "m__m_m.wav",
+                    "name": "_",
+                    "start": 1356.009,
+                    "end": 1471.6552,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "m__m_m.wav",
+                    "name": "cl m",
+                    "start": 1471.6552,
+                    "end": 2287.982,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "m__m_m.wav",
+                    "name": "m",
+                    "start": 2287.982,
+                    "end": 3074.8298,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "m__m_m.wav",
+                    "name": "m R",
+                    "start": 3074.8298,
+                    "end": 3529.433,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 6,
+            "extras": {
+            },
+            "rawFilePath": "lab\\m__m_m.lab",
+            "entryFilter": null
+        },
+        {
+            "name": "n__n_n",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "n__n_n.wav",
+                    "name": "- n",
+                    "start": 487.52835,
+                    "end": 682.5397,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "n__n_n.wav",
+                    "name": "n",
+                    "start": 682.5397,
+                    "end": 997.7324,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "n__n_n.wav",
+                    "name": "n cl",
+                    "start": 997.7324,
+                    "end": 1111.1111,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "n__n_n.wav",
+                    "name": "_",
+                    "start": 1111.1111,
+                    "end": 1310.6576,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "n__n_n.wav",
+                    "name": "cl n",
+                    "start": 1310.6576,
+                    "end": 1712.0182,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "n__n_n.wav",
+                    "name": "n",
+                    "start": 1712.0182,
+                    "end": 2786.8481,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "n__n_n.wav",
+                    "name": "n R",
+                    "start": 2786.8481,
+                    "end": 3157.9138,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 6,
+            "extras": {
+            },
+            "rawFilePath": "lab\\n__n_n.lab",
+            "entryFilter": null
+        },
+        {
+            "name": "N_a_N_i_N_u",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "N_a_N_i_N_u.wav",
+                    "name": "- n",
+                    "start": 473.9229,
+                    "end": 802.72107,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "N_a_N_i_N_u.wav",
+                    "name": "n",
+                    "start": 802.72107,
+                    "end": 1308.39,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "N_a_N_i_N_u.wav",
+                    "name": "n a",
+                    "start": 1308.39,
+                    "end": 1378.6848,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "N_a_N_i_N_u.wav",
+                    "name": "a",
+                    "start": 1378.6848,
+                    "end": 1825.3969,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "N_a_N_i_N_u.wav",
+                    "name": "a n",
+                    "start": 1825.3969,
+                    "end": 1902.4944,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "N_a_N_i_N_u.wav",
+                    "name": "n",
+                    "start": 1902.4944,
+                    "end": 2285.7144,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "N_a_N_i_N_u.wav",
+                    "name": "n i",
+                    "start": 2285.7144,
+                    "end": 2358.2766,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "N_a_N_i_N_u.wav",
+                    "name": "i",
+                    "start": 2358.2766,
+                    "end": 2845.805,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "N_a_N_i_N_u.wav",
+                    "name": "i n",
+                    "start": 2845.805,
+                    "end": 2897.9592,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "N_a_N_i_N_u.wav",
+                    "name": "n",
+                    "start": 2897.9592,
+                    "end": 3317.4602,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "N_a_N_i_N_u.wav",
+                    "name": "n u",
+                    "start": 3317.4602,
+                    "end": 3376.4172,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "N_a_N_i_N_u.wav",
+                    "name": "u",
+                    "start": 3376.4172,
+                    "end": 3986.3945,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "N_a_N_i_N_u.wav",
+                    "name": "u R",
+                    "start": 3986.3945,
+                    "end": 4163.265,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 12,
+            "extras": {
+            },
+            "rawFilePath": "lab\\N_a_N_i_N_u.lab",
+            "entryFilter": null
+        },
+        {
+            "name": "o__o_o",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "o__o_o.wav",
+                    "name": "- o",
+                    "start": 625.85034,
+                    "end": 827.6644,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "o__o_o.wav",
+                    "name": "o",
+                    "start": 827.6644,
+                    "end": 1145.1248,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "o__o_o.wav",
+                    "name": "o cl",
+                    "start": 1145.1248,
+                    "end": 1269.8413,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "o__o_o.wav",
+                    "name": "_",
+                    "start": 1269.8413,
+                    "end": 1376.4172,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "o__o_o.wav",
+                    "name": "cl o",
+                    "start": 1376.4172,
+                    "end": 1739.229,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "o__o_o.wav",
+                    "name": "o",
+                    "start": 1739.229,
+                    "end": 2621.3152,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "o__o_o.wav",
+                    "name": "o R",
+                    "start": 2621.3152,
+                    "end": 2793.651,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 6,
+            "extras": {
+            },
+            "rawFilePath": "lab\\o__o_o.lab",
+            "entryFilter": null
+        },
+        {
+            "name": "o_N_o_a_o_i",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "o_N_o_a_o_i.wav",
+                    "name": "- o",
+                    "start": 399.09296,
+                    "end": 571.4286,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "o_N_o_a_o_i.wav",
+                    "name": "o",
+                    "start": 571.4286,
+                    "end": 1276.644,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "o_N_o_a_o_i.wav",
+                    "name": "o n",
+                    "start": 1276.644,
+                    "end": 1324.2631,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "o_N_o_a_o_i.wav",
+                    "name": "n",
+                    "start": 1324.2631,
+                    "end": 1730.1587,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "o_N_o_a_o_i.wav",
+                    "name": "n o",
+                    "start": 1730.1587,
+                    "end": 1800.4535,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "o_N_o_a_o_i.wav",
+                    "name": "o",
+                    "start": 1800.4535,
+                    "end": 2238.0952,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "o_N_o_a_o_i.wav",
+                    "name": "o a",
+                    "start": 2238.0952,
+                    "end": 2292.517,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "o_N_o_a_o_i.wav",
+                    "name": "a",
+                    "start": 2292.517,
+                    "end": 2655.3289,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "o_N_o_a_o_i.wav",
+                    "name": "a o",
+                    "start": 2655.3289,
+                    "end": 2712.018,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "o_N_o_a_o_i.wav",
+                    "name": "o",
+                    "start": 2712.018,
+                    "end": 3145.1248,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "o_N_o_a_o_i.wav",
+                    "name": "o i",
+                    "start": 3145.1248,
+                    "end": 3215.4194,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "o_N_o_a_o_i.wav",
+                    "name": "i",
+                    "start": 3215.4194,
+                    "end": 3795.9185,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "o_N_o_a_o_i.wav",
+                    "name": "i R",
+                    "start": 3795.9185,
+                    "end": 4179.592,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 12,
+            "extras": {
+            },
+            "rawFilePath": "lab\\o_N_o_a_o_i.lab",
+            "entryFilter": null
+        },
+        {
+            "name": "sU__U_U",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "sU__U_U.wav",
+                    "name": "- s",
+                    "start": 498.8662,
+                    "end": 761.9048,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "sU__U_U.wav",
+                    "name": "U",
+                    "start": 761.9048,
+                    "end": 1201.8141,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "sU__U_U.wav",
+                    "name": "U cl",
+                    "start": 1201.8141,
+                    "end": 1290.2494,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "sU__U_U.wav",
+                    "name": "_",
+                    "start": 1290.2494,
+                    "end": 1437.6417,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "sU__U_U.wav",
+                    "name": "cl U",
+                    "start": 1437.6417,
+                    "end": 1804.9886,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "sU__U_U.wav",
+                    "name": "U",
+                    "start": 1804.9886,
+                    "end": 2700.68,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "sU__U_U.wav",
+                    "name": "U R",
+                    "start": 2700.68,
+                    "end": 2925.1702,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 6,
+            "extras": {
+            },
+            "rawFilePath": "lab\\sU__U_U.lab",
+            "entryFilter": null
+        },
+        {
+            "name": "u__u_u",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "u__u_u.wav",
+                    "name": "- u",
+                    "start": 517.0068,
+                    "end": 723.356,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "u__u_u.wav",
+                    "name": "u",
+                    "start": 723.356,
+                    "end": 1002.2676,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "u__u_u.wav",
+                    "name": "u cl",
+                    "start": 1002.2676,
+                    "end": 1108.8435,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "u__u_u.wav",
+                    "name": "_",
+                    "start": 1108.8435,
+                    "end": 1226.7572,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "u__u_u.wav",
+                    "name": "cl u",
+                    "start": 1226.7572,
+                    "end": 1557.8231,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "u__u_u.wav",
+                    "name": "u",
+                    "start": 1557.8231,
+                    "end": 2682.5398,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "u__u_u.wav",
+                    "name": "u R",
+                    "start": 2682.5398,
+                    "end": 2834.467,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 6,
+            "extras": {
+            },
+            "rawFilePath": "lab\\u__u_u.lab",
+            "entryFilter": null
+        },
+        {
+            "name": "u_e_u_o_u_N",
+            "sampleDirectory": "wav",
+            "entries": [
+                {
+                    "sample": "u_e_u_o_u_N.wav",
+                    "name": "- u",
+                    "start": 503.40137,
+                    "end": 696.14514,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "u_e_u_o_u_N.wav",
+                    "name": "u",
+                    "start": 696.14514,
+                    "end": 1267.5737,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "u_e_u_o_u_N.wav",
+                    "name": "u e",
+                    "start": 1267.5737,
+                    "end": 1358.2766,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "u_e_u_o_u_N.wav",
+                    "name": "e",
+                    "start": 1358.2766,
+                    "end": 1730.1587,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "u_e_u_o_u_N.wav",
+                    "name": "e u",
+                    "start": 1730.1587,
+                    "end": 1825.3969,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "u_e_u_o_u_N.wav",
+                    "name": "u",
+                    "start": 1825.3969,
+                    "end": 2208.6167,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "u_e_u_o_u_N.wav",
+                    "name": "u o",
+                    "start": 2208.6167,
+                    "end": 2299.3198,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "u_e_u_o_u_N.wav",
+                    "name": "o",
+                    "start": 2299.3198,
+                    "end": 2689.342,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "u_e_u_o_u_N.wav",
+                    "name": "o u",
+                    "start": 2689.342,
+                    "end": 2814.0586,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "u_e_u_o_u_N.wav",
+                    "name": "u",
+                    "start": 2814.0586,
+                    "end": 3167.8005,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "u_e_u_o_u_N.wav",
+                    "name": "u n",
+                    "start": 3167.8005,
+                    "end": 3242.6304,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "u_e_u_o_u_N.wav",
+                    "name": "n",
+                    "start": 3242.6304,
+                    "end": 3895.6917,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                },
+                {
+                    "sample": "u_e_u_o_u_N.wav",
+                    "name": "n R",
+                    "start": 3895.6917,
+                    "end": 4036.2812,
+                    "points": [
+                    ],
+                    "extras": [
+                    ],
+                    "notes": {
+                        "done": true,
+                        "star": false,
+                        "tag": ""
+                    },
+                    "needSync": false
+                }
+            ],
+            "currentIndex": 12,
+            "extras": {
+            },
+            "rawFilePath": "lab\\u_e_u_o_u_N.lab",
+            "entryFilter": null
+        }
+    ],
+    "currentModuleIndex": 19,
+    "autoExport": false,
+    "entryFilter": null
+}

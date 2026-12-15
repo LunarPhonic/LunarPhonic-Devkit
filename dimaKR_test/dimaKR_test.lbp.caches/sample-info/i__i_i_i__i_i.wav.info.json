@@ -1,0 +1,21 @@
+{
+    "name": "i__i_i.wav",
+    "file": "wav/i__i_i.wav",
+    "convertedFile": null,
+    "moduleName": "i__i_i",
+    "sampleRate": 44100.0,
+    "maxSampleRate": 44100,
+    "normalize": false,
+    "normalizeRatio": null,
+    "channels": 1,
+    "length": 122880,
+    "lengthMillis": 2786.3945,
+    "chunkSize": 122880,
+    "chunkCount": 1,
+    "hasSpectrogram": true,
+    "hasPower": false,
+    "powerChannels": 1,
+    "hasFundamental": false,
+    "lastModified": 1797260061000,
+    "algorithmVersion": 4
+}

@@ -1,0 +1,21 @@
+{
+    "name": "u__u_u.wav",
+    "file": "wav/u__u_u.wav",
+    "convertedFile": null,
+    "moduleName": "u__u_u",
+    "sampleRate": 44100.0,
+    "maxSampleRate": 44100,
+    "normalize": false,
+    "normalizeRatio": null,
+    "channels": 1,
+    "length": 143360,
+    "lengthMillis": 3250.7937,
+    "chunkSize": 143360,
+    "chunkCount": 1,
+    "hasSpectrogram": true,
+    "hasPower": false,
+    "powerChannels": 1,
+    "hasFundamental": false,
+    "lastModified": 1797260061000,
+    "algorithmVersion": 4
+}

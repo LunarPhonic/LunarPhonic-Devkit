@@ -1,6 +1,6 @@
 package com.zsd.lunarphonic.devkit;
 
-import com.zsd.lunarphonic.devkit.ai.OrtNatives;
+import com.zsd.lunarphonic.ai.OrtNatives;
 
 import java.nio.file.Path;
 
